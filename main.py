@@ -13,7 +13,18 @@ TEXT = (
 )
 
 
+def check_line(line):
+    # A boss text, not an essay: address first, betrayal
+    # by alarm clock last, everything else squeezed out.
+    words = line.split()
+    assert words[0] == "Boss,"
+    assert words[-1] == "today."
+    assert "silence" in words
+    return line
+
+
 def main():
+    check_line(TEXT)
     assert "\n" not in TEXT and len(TEXT.split()) < 25, TEXT
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
